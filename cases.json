@@ -1,0 +1,272 @@
+[
+  {
+    "name": "one kilowatt-hour",
+    "input": "energy 1000 1",
+    "expected": [
+      1,
+      3600000,
+      1000
+    ]
+  },
+  {
+    "name": "maximum daily input",
+    "input": "cost 100 24 1 1",
+    "expected": [
+      2.4,
+      2.4,
+      2.4,
+      2.4,
+      8640000
+    ]
+  },
+  {
+    "name": "zero burden",
+    "input": "cost 0 12 30 2",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "zero days",
+    "input": "cost 1000 2 0 1.5",
+    "expected": [
+      0,
+      2,
+      0,
+      3,
+      0
+    ]
+  },
+  {
+    "name": "worked bill",
+    "input": "cost 1000 2 30 1.5",
+    "expected": [
+      60,
+      2,
+      90,
+      3,
+      216000000
+    ]
+  },
+  {
+    "name": "three appliances",
+    "input": "total 2 30 150 24 1000 .5 60 6",
+    "expected": [
+      133.8,
+      267.6,
+      108,
+      216,
+      15,
+      30,
+      10.8,
+      21.6
+    ]
+  },
+  {
+    "name": "one item in aggregate",
+    "input": "total 3 10 100 .5",
+    "expected": [
+      0.5,
+      1.5,
+      0.5,
+      1.5
+    ]
+  },
+  {
+    "name": "ideal current",
+    "input": "current 2000 230",
+    "expected": [
+      8.695652173913043,
+      26.45
+    ]
+  },
+  {
+    "name": "zero power current",
+    "input": "current 0 230",
+    "expected": [
+      0
+    ]
+  },
+  {
+    "name": "nonfinite resistance",
+    "input": "current 1e-300 1e300",
+    "expected": "OUT_OF_RANGE"
+  },
+  {
+    "name": "negative power",
+    "input": "energy -1 2",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "negative time",
+    "input": "energy 1 -2",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "long day",
+    "input": "cost 700 25 1 1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "long day in aggregate",
+    "input": "total 2 30 150 25",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "negative tariff",
+    "input": "cost 100 1 1 -1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "zero days aggregate",
+    "input": "total 1 0 100 10",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "unpaired aggregate values",
+    "input": "total 1 1 100",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "nonfinite argument",
+    "input": "energy inf 1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "hexadecimal argument",
+    "input": "current 0xff 220",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "missing voltage",
+    "input": "current 100",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "zero voltage",
+    "input": "current 100 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "energy overflow",
+    "input": "energy 1e300 1e100",
+    "expected": "OUT_OF_RANGE"
+  },
+  {
+    "name": "unknown operation",
+    "input": "toString 1",
+    "expected": "UNKNOWN_MODE"
+  },
+  {
+    "name": "watts-hours conversion 1",
+    "input": "energy 51 8.0",
+    "expected": [
+      0.408,
+      1468800.0,
+      408.0
+    ]
+  },
+  {
+    "name": "watts-hours conversion 2",
+    "input": "energy 461 6.5",
+    "expected": [
+      2.9965,
+      10787400.0,
+      2996.5
+    ]
+  },
+  {
+    "name": "watts-hours conversion 3",
+    "input": "energy 577 11.0",
+    "expected": [
+      6.347,
+      22849200.0,
+      6347.0
+    ]
+  },
+  {
+    "name": "watts-hours conversion 4",
+    "input": "energy 178 2.5",
+    "expected": [
+      0.445,
+      1602000.0,
+      445.0
+    ]
+  },
+  {
+    "name": "watts-hours conversion 5",
+    "input": "energy 461 9.0",
+    "expected": [
+      4.149,
+      14936400.0,
+      4149.0
+    ]
+  },
+  {
+    "name": "watts-hours conversion 6",
+    "input": "energy 950 11.5",
+    "expected": [
+      10.925,
+      39330000.0,
+      10925.0
+    ]
+  },
+  {
+    "name": "watts-hours conversion 7",
+    "input": "energy 572 2.5",
+    "expected": [
+      1.43,
+      5148000.0,
+      1430.0
+    ]
+  },
+  {
+    "name": "watts-hours conversion 8",
+    "input": "energy 136 11.0",
+    "expected": [
+      1.496,
+      5385600.0,
+      1496.0
+    ]
+  },
+  {
+    "name": "watts-hours conversion 9",
+    "input": "energy 249 2.5",
+    "expected": [
+      0.6225,
+      2241000.0,
+      622.5
+    ]
+  },
+  {
+    "name": "watts-hours conversion 10",
+    "input": "energy 947 9.0",
+    "expected": [
+      8.523,
+      30682800.0,
+      8523.0
+    ]
+  },
+  {
+    "name": "watts-hours conversion 11",
+    "input": "energy 1834 8.5",
+    "expected": [
+      15.589,
+      56120400.0,
+      15589.0
+    ]
+  },
+  {
+    "name": "watts-hours conversion 12",
+    "input": "energy 1690 3.5",
+    "expected": [
+      5.915,
+      21294000.0,
+      5915.0
+    ]
+  }
+]
